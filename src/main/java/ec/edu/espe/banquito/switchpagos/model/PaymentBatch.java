@@ -1,10 +1,16 @@
 package ec.edu.espe.banquito.switchpagos.model;
 
-import jakarta.persistence.*;
-
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.Objects;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Version;
 
 @Entity
 @Table(name = "PAYMENT_BATCH")
@@ -14,6 +20,10 @@ public class PaymentBatch {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id", nullable = false)
     private Integer id;
+
+    @Version
+    @Column(name = "version", nullable = false)
+    private Integer version;
 
     @Column(name = "file_name", length = 255)
     private String fileName;
@@ -33,11 +43,9 @@ public class PaymentBatch {
     @Column(name = "service_type", length = 50)
     private String serviceType;
 
-    @Temporal(TemporalType.TIMESTAMP)
     @Column(name = "generated_at")
     private LocalDateTime generatedAt;
 
-    @Temporal(TemporalType.TIMESTAMP)
     @Column(name = "received_at")
     private LocalDateTime receivedAt;
 
@@ -74,6 +82,14 @@ public class PaymentBatch {
 
     public void setId(Integer id) {
         this.id = id;
+    }
+
+    public Integer getVersion() {
+        return version;
+    }
+
+    public void setVersion(Integer version) {
+        this.version = version;
     }
 
     public String getFileName() {

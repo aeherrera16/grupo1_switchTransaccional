@@ -1,10 +1,18 @@
 package ec.edu.espe.banquito.switchpagos.model;
 
-import jakarta.persistence.*;
-
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.Objects;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Table;
+import jakarta.persistence.Version;
 
 @Entity
 @Table(name = "SERVICE_CHARGE")
@@ -14,6 +22,10 @@ public class ServiceCharge {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id", nullable = false)
     private Integer id;
+
+    @Version
+    @Column(name = "version")
+    private Integer version;
 
     // Relación hacia el Lote (Cabecera)
     @ManyToOne
@@ -44,7 +56,6 @@ public class ServiceCharge {
     @Column(name = "charge_status", nullable = false, length = 30)
     private String chargeStatus;
 
-    @Temporal(TemporalType.TIMESTAMP)
     @Column(name = "charged_at")
     private LocalDateTime chargedAt;
 
@@ -63,6 +74,14 @@ public class ServiceCharge {
 
     public void setId(Integer id) {
         this.id = id;
+    }
+
+    public Integer getVersion() {
+        return version;
+    }
+
+    public void setVersion(Integer version) {
+        this.version = version;
     }
 
     public PaymentBatch getPaymentBatch() {
